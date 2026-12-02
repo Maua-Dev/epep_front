@@ -4,6 +4,25 @@ import carlos from "../assets/Carlos.png"
 import juliana from "../assets/Juliana.png"
 import ricardo from "../assets/Ricardo.png"
 import { FiLinkedin } from "react-icons/fi"
+import fernanda from "../assets/Fernanda.png"
+import mariana from "../assets/Mariana.png"
+import sofia from "../assets/Sofia.png"
+import erick from "../assets/Erick.png"
+import lucas from "../assets/Lucas.png"
+
+const cores = ["#F4511E", "#9CCB22", "#064B8E", "#F6B312"]
+
+const membros = [
+  { nome: "Ana Silva", cargo: "Coordenação Geral", foto: ana, destaque: true },
+  { nome: "Carlos Mendes", cargo: "Redação", foto: carlos },
+  { nome: "Juliana Costa", cargo: "Coordenação de Eventos", foto: juliana },
+  { nome: "Ricardo Alves", cargo: "Marketing", foto: ricardo },
+  { nome: "Fernanda Lima", cargo: "Design Gráfico", foto: fernanda },
+  { nome: "Mariana Rocha", cargo: "Desenvolvimento de Projetos", foto: mariana },
+  { nome: "Sofia Martins", cargo: "Atendimento ao Cliente", foto: sofia },
+  { nome: "Erick Santos", cargo: "Análise de Dados", foto: erick },
+  { nome: "Lucas Pereira", cargo: "Recursos Humanos", foto: lucas },
+]
 
 export default function Team() {
   return (
@@ -24,102 +43,43 @@ export default function Team() {
         </h1>
       </div>
 
-      <div className="flex gap-5 w-full">
+<div
+  className="flex gap-5 w-full overflow-x-auto pb-6 snap-x snap-mandatory
+  [&::-webkit-scrollbar]:h-1
+  [&::-webkit-scrollbar-track]:bg-transparent
+  [&::-webkit-scrollbar-thumb]:bg-[#F4511E]
+  [&::-webkit-scrollbar-thumb]:rounded-full"
+>
+  {membros.map((m, i) => (
+    <div
+      key={m.nome}
+      className={`${m.destaque ? "bg-[#FFEDE6]" : "bg-white"} w-70 shrink-0 snap-start border border-gray-200`}
+    >
+      <div className="h-78 w-full relative overflow-hidden">
+        <div
+          className="absolute bottom-0 w-full h-[95%] [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"
+          style={{ backgroundColor: cores[i % cores.length] }}
+        ></div>
 
-        {/*Ana silva */}
-        <div className="bg-[#FFEDE6] w-70 border border-gray-200">
-          <div className="h-78 w-full relative overflow-hidden">
-            <div
-              className="absolute bottom-0 w-full h-[95%] bg-[#F4511E] [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"
-            ></div>
-
-            <img
-              src={ana}
-              className="absolute bottom-0 w-full h-[105%] object-contain object-bottom"
-            />
-          </div>
-
-          <div className="flex justify-between items-center px-4 py-2">
-            <div>
-              <h2 className="text-lg text-black">Ana Silva</h2>
-              <p className="text-xs text-gray-500 mt-1">Coordenação Geral</p>
-            </div>
-            <div className="border border-gray-300 rounded-full p-3">
-              <FiLinkedin className="text-lg" />
-            </div>
-          </div>
-        </div>
-        {/*Carlos mendes */}
-        <div className="bg-white w-70 border border-gray-200">
-          <div className="h-78 w-full relative overflow-hidden">
-            <div
-              className="absolute bottom-0 w-full h-[95%] bg-[#9CCB22] [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"
-            ></div>
-
-            <img
-              src={carlos}
-              className="absolute -bottom-5 left-0 w-full h-[125%] object-contain object-bottom"
-            />
-          </div>
-
-          <div className="flex justify-between items-center px-4 py-2">
-            <div>
-              <h2 className="text-lg text-black">Carlos Mendes</h2>
-              <p className="text-xs text-gray-500 mt-1">Redação</p>
-            </div>
-            <div className="border border-gray-300 rounded-full p-3">
-              <FiLinkedin className="text-lg" />
-            </div>
-          </div>
-        </div>
-        {/*Juliana */}
-        <div className="bg-white w-70 border border-gray-200">
-          <div className="h-78 w-full relative overflow-hidden">
-            <div
-              className="absolute bottom-0 w-full h-[95%] bg-[#064B8E] [clip-path:polygon(50%_0%,0%_100%,100%_100%)]"
-            ></div>
-
-            <img
-              src={juliana}
-              className="absolute -bottom-5 left-0 w-full h-[125%] object-contain object-bottom"
-            />
-          </div>
-
-          <div className="flex justify-between items-center px-4 py-2">
-            <div>
-              <h2 className="text-lg text-black">Juliana Costa</h2>
-              <p className="text-xs text-gray-500 mt-1">Coordenação de Eventos</p>
-            </div>
-            <div className="border border-gray-300 rounded-full p-3">
-              <FiLinkedin className="text-lg" />
-            </div>
-          </div>
-        </div>
-        {/* Ricardo */}
-        <div className="bg-white w-70 border border-gray-200">
-          <div className="h-78 w-full relative overflow-hidden">
-            <div
-              className="absolute bottom-0 w-full h-[95%] bg-[#F4511E] [clip-path:polygon(50%_0%,0%_100%,100%_100%)]" 
-            ></div>
-
-            <img
-              src={ricardo}
-              className="absolute -bottom-5 left-0 w-full h-[105%] object-contain object-bottom"
-            />
-          </div>
-
-          <div className="flex justify-between items-center px-4 py-2">
-            <div>
-              <h2 className="text-lg text-black">Ricardo Alves</h2>
-              <p className="text-xs text-gray-500 mt-1">Marketing</p>
-            </div>
-            <div className="border border-gray-300 rounded-full p-3">
-              <FiLinkedin className="text-lg" />
-            </div>
-          </div>
-        </div>
-
+        <img
+          src={m.foto}
+          alt={m.nome}
+          className="absolute -bottom-5 left-0 w-full h-[115%] object-contain object-bottom"
+        />
       </div>
+
+      <div className="flex justify-between items-center px-4 py-2">
+        <div>
+          <h2 className="text-lg text-black">{m.nome}</h2>
+          <p className="text-xs text-gray-500 mt-1">{m.cargo}</p>
+        </div>
+        <div className="border border-gray-300 rounded-full p-3">
+          <FiLinkedin className="text-lg" />
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
     </main>
   )
 }
