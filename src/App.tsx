@@ -7,6 +7,7 @@ import Iniciativas from './pages/iniciativas.tsx'
 import Nossas_Areas from './pages/areas.tsx'
 import About from './pages/About.tsx'
 import Team from './pages/Team.tsx'
+import Noticias from './pages/Noticias.tsx'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
      <Nossas_Areas></Nossas_Areas>
      <Team></Team>
      <Iniciativas></Iniciativas>
+     <Noticias></Noticias>
      <Home></Home>
      
     </main>
