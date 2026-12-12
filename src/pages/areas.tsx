@@ -49,12 +49,14 @@ export default function Areas() {
           áreas
         </h2>
 
-        <div className="grid grid-cols-7 gap-2">
+        <div className="flex gap-2">
           {cardList.map((card) => (
             <div
               key={card.title}
               onClick={() => handleCardClick(card.title)}
-              className="flex h-[548px] cursor-pointer flex-col items-center rounded-md bg-[rgba(245,180,23,1)] px-6 pt-8 text-center"
+              className={`flex h-[548px] min-w-0 cursor-pointer flex-col items-center rounded-md bg-[rgba(245,180,23,1)] px-6 pt-8 text-center transition-all duration-500 hover:-translate-y-4 ${
+                selected === card.title ? "flex-[3]" : "flex-1"
+              }`}
             >
               <img
                 src={card.image}
